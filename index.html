@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecuperaMídia — Recupere Fotos e Vídeos Apagados do HD Externo</title>
+  <meta name="description" content="Recupere fotos e vídeos apagados de HDs externos, pendrives e cartões de memória no Windows. Veja suas fotos antes de pagar e teste recuperando 5 fotos grátis." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #111a2e;
+      --card2: #17233d;
+      --border: #253556;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #142a52 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 13, 25, 0.85); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 14px; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: grid; place-items: center; font-size: 1.1rem;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.92rem; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; text-decoration: none;
+      font-size: 0.98rem; border: none; cursor: pointer; transition: transform .12s, opacity .15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .95; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; }
+    .btn-pro { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #111827; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 9px 16px; font-size: 0.88rem; }
+
+    .hero { padding: 72px 0 54px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.8vw, 3.25rem); line-height: 1.12;
+      margin: 0 auto 18px; max-width: 820px; letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 650px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem;
+    }
+    .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+
+    section { padding: 54px 0; }
+    .sec-title { text-align: center; margin-bottom: 34px; }
+    .sec-title h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    .sec-title p { margin: 0; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--card2);
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;
+    }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; max-width: 820px; margin: 0 auto; }
+    .price-card { position: relative; display: flex; flex-direction: column; gap: 16px; }
+    .price-card.featured { border: 2px solid var(--blue); background: linear-gradient(180deg, #132242 0%, var(--card) 100%); }
+    .tag-top {
+      position: absolute; top: -12px; right: 18px; background: var(--blue); color: #fff;
+      font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .price-val { font-size: 2.2rem; font-weight: 800; margin: 4px 0; }
+    .price-val small { font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+    .feat-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 0.93rem; }
+
+    .formats {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 780px; margin: 0 auto;
+    }
+    .fmt-chip {
+      background: var(--card); border: 1px solid var(--border); padding: 7px 14px;
+      border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: #cbd5e1;
+    }
+
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.card { padding: 16px 20px; cursor: pointer; }
+    details summary { font-weight: 700; font-size: 0.98rem; }
+    details p { margin-top: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-in">
+      <a class="logo" href="#">
+        <span class="logo-badge">💾</span>
+        <span>RecuperaMídia</span>
+      </a>
+      <div class="nav-links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#formatos">Formatos</a>
+        <a href="#precos">Preços</a>
+        <a href="#faq">Dúvidas</a>
+        <a class="btn btn-primary btn-sm" href="#download">Baixar Grátis</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap" id="download">
+    <div class="pill">🛡️ Modo Somente Leitura · Windows 10 e 11 (64 bits)</div>
+    <h1>Recupere fotos e vídeos apagados do seu HD externo sem pagar caro</h1>
+    <p>
+      Veja a prévia das suas fotos antes de pagar qualquer coisa e <strong>recupere até 5 fotos grátis</strong> para comprovar que funciona. 100% em português, portátil e seguro.
+    </p>
+    <div class="hero-ctas">
+      <a id="downloadBtn" class="btn btn-primary" href="./RecuperaMidia-Windows-x64.zip" download>
+        ⬇️ Baixar Grátis para Windows (2,7 MB)
+      </a>
+      <a class="btn btn-pro" href="https://wa.me/5532988757029?text=Ol%C3%A1%21%20Quero%20comprar%20a%20Licen%C3%A7a%20Pro%20Vital%C3%ADcia%20do%20RecuperaM%C3%ADdia%20%28R%24%2049%2C90%29." target="_blank" rel="noopener">
+        ⚡ Comprar Licença Pro — R$ 49,90
+      </a>
+    </div>
+    <p class="hero-note">Não precisa instalar · Funciona offline · Pagamento único (sem mensalidade)</p>
+  </header>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Recupere suas memórias em 3 passos simples</h2>
+        <p>Sem telas complicadas nem risco de apagar mais dados do seu HD externo.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🔌</div>
+          <h3>1. Conecte e selecione o HD</h3>
+          <p>O RecuperaMídia detecta automaticamente seu HD externo, pendrive ou cartão SD e abre tudo em <strong>Modo Somente Leitura</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🔍</div>
+          <h3>2. Varredura Inteligente</h3>
+          <p>Combina leitura da tabela NTFS (recupera nomes, pastas e vídeos fragmentados) com varredura profunda para discos formatados ou exFAT/FAT32.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🖼️</div>
+          <h3>3. Pré-visualize e salve com segurança</h3>
+          <p>Veja as prévias em tempo real, teste recuperando <strong>5 fotos grátis</strong> e salve sempre em outro disco (proteção automática contra sobrescrita).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formatos">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Formatos de fotos e vídeos suportados</h2>
+        <p>Compatível com câmeras, celulares (Android e iPhone), drones e computadores.</p>
+      </div>
+      <div class="formats">
+        <span class="fmt-chip">📷 JPEG / JPG</span>
+        <span class="fmt-chip">📷 PNG</span>
+        <span class="fmt-chip">📷 HEIC (iPhone)</span>
+        <span class="fmt-chip">📷 WebP / GIF / BMP</span>
+        <span class="fmt-chip">📷 RAW (CR2, CR3, NEF, ARW, DNG)</span>
+        <span class="fmt-chip">🎬 MP4</span>
+        <span class="fmt-chip">🎬 MOV</span>
+        <span class="fmt-chip">🎬 AVI</span>
+        <span class="fmt-chip">🎬 MKV / WebM</span>
+        <span class="fmt-chip">🎬 WMV / 3GP / M4V</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Teste grátis primeiro. Pague uma única vez só se encontrar seus arquivos.</h2>
+        <p>Sem pegadinha de assinatura mensal renovando no seu cartão.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="card price-card">
+          <div>
+            <h3>Plano Grátis</h3>
+            <div class="price-val">R$ 0 <small>para testar</small></div>
+          </div>
+          <ul class="feat-list">
+            <li>✅ Varredura completa (NTFS + Profunda)</li>
+            <li>✅ Prévia com marca d'água de todas as fotos encontradas</li>
+            <li>✅ Lista completa dos vídeos encontrados</li>
+            <li>✅ <strong>Recupere até 5 fotos grátis</strong> em qualidade original</li>
+            <li>❌ Recuperação de vídeos (apenas no Pro)</li>
+          </ul>
+          <a class="btn btn-outline" href="./RecuperaMidia-Windows-x64.zip" download>Baixar Versão Grátis</a>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="tag-top">MAIS ESCOLHIDO · VITALÍCIO</span>
+          <div>
+            <h3>Licença Pro Vitalícia</h3>
+            <div class="price-val">R$ 49,90 <small>pagamento único</small></div>
+          </div>
+          <ul class="feat-list">
+            <li>✅ <strong>Fotos e vídeos ilimitados</strong> (sem limite de GB)</li>
+            <li>✅ <strong>Pré-visualização original</strong> sem marca d'água</li>
+            <li>✅ <strong>Reprodução de vídeos</strong> direto do HD antes de salvar</li>
+            <li>✅ Recuperação de vídeos fragmentados em NTFS</li>
+            <li>✅ Ativação instantânea por chave · Pague no Pix</li>
+          </ul>
+          <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.4);border-radius:10px;padding:12px;">
+            <div style="font-size:0.78rem;font-weight:700;color:#6ee7b7;">PAGAMENTO VIA PIX · R$ 49,90</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap;">
+              <strong style="font-family:Consolas,monospace;font-size:1.05rem;">Chave Pix: 32988757029</strong>
+              <button type="button" id="copyPixSiteBtn" class="btn btn-sm" style="background:#059669;color:#fff;padding:6px 12px;">📋 Copiar Pix</button>
+            </div>
+            <div id="pixSiteMsg" style="font-size:0.8rem;color:#6ee7b7;margin-top:4px;"></div>
+          </div>
+          <a id="checkoutBtn" class="btn btn-pro" href="https://wa.me/5532988757029?text=Ol%C3%A1%21%20Fiz%20o%20Pix%20de%20R%24%2049%2C90%20do%20RecuperaM%C3%ADdia%20Pro%20e%20quero%20receber%20minha%20chave." target="_blank" rel="noopener">
+            💬 Enviar Comprovante no WhatsApp (Receber Chave)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq">
+        <details class="card">
+          <summary>O aplicativo pode estragar ou apagar mais arquivos do meu HD externo?</summary>
+          <p>Não. O RecuperaMídia abre o HD externo exclusivamente em <strong>Modo Somente Leitura</strong> e bloqueia automaticamente qualquer tentativa de salvar os arquivos recuperados na mesma unidade de origem.</p>
+        </details>
+        <details class="card">
+          <summary>Todos os arquivos apagados conseguem ser recuperados?</summary>
+          <p>Arquivos apagados que ainda não foram sobrescritos por novos dados são recuperados com alta taxa de sucesso. Se novos arquivos já foram gravados por cima dos mesmos setores, nenhum software consegue restaurá-los — por isso você pode escanear e <strong>ver as prévias + recuperar 5 fotos grátis</strong> antes de comprar a Licença Pro.</p>
+        </details>
+        <details class="card">
+          <summary>Como recebo minha Chave Pro após pagar no Pix?</summary>
+          <p>Faça o Pix de <strong>R$ 49,90</strong> para a chave celular <strong>32988757029</strong> e clique no botão de WhatsApp para enviar o comprovante. Você recebe sua chave única (<code>RMPRO-...</code>) e basta colar no botão <strong>Ativar Pro</strong> dentro do programa para liberar tudo na hora.</p>
+        </details>
+        <details class="card">
+          <summary>Por que o Windows pede permissão de Administrador?</summary>
+          <p>O Windows exige permissão de Administrador para permitir a leitura direta dos setores apagados em HDs externos e pendrives. Se o Windows Defender SmartScreen exibir aviso por ser um software independente novo, clique em <strong>Mais informações → Executar assim mesmo</strong>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>RecuperaMídia</strong> — Recuperação de Fotos e Vídeos para Windows · 100% em Português</p>
+      <p>Atendimento e Chave Pix (Celular): <a href="https://wa.me/5532988757029" target="_blank" rel="noopener" style="color:#60a5fa;">(32) 98875-7029</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyPixSiteBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("32988757029");
+        document.getElementById("pixSiteMsg").textContent = "✅ Chave Pix 32988757029 copiada! Valor: R$ 49,90.";
+      } catch (e) {
+        document.getElementById("pixSiteMsg").textContent = "Chave Pix (Celular): 32988757029 · Valor: R$ 49,90";
+      }
+    });
+  </script>
+</body>
+</html>
