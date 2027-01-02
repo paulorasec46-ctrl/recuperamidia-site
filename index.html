@@ -312,5 +312,54 @@
       <p>Suporte via WhatsApp: <a href="https://wa.me/5532988757029" target="_blank" rel="noopener" style="color:#60a5fa;">(32) 98875-7029</a></p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('notrack') === '1') {
+          try { localStorage.setItem('rm_notrack', '1'); } catch (e) {}
+          return;
+        }
+        if (params.get('notrack') === '0') {
+          try { localStorage.removeItem('rm_notrack'); } catch (e) {}
+        }
+        try { if (localStorage.getItem('rm_notrack') === '1') return; } catch (e) {}
+
+        var endpoint = 'https://recuperamidia-licencas-1035251001766.us-east1.run.app/api/track';
+        var ref = params.get('utm_source') || params.get('ref') || '';
+        if (!ref && document.referrer) {
+          try { ref = new URL(document.referrer).hostname; } catch (e) { ref = document.referrer; }
+        }
+        if (!ref) ref = 'direto';
+        var device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
+
+        function sendEvent(ev) {
+          var payload = JSON.stringify({ event: ev, ref: ref, device: device });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(endpoint, new Blob([payload], { type: 'text/plain' }));
+          } else {
+            fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(function () {});
+          }
+        }
+
+        var alreadyCounted = false;
+        try { alreadyCounted = sessionStorage.getItem('rm_visited') === '1'; } catch (e) {}
+        if (!alreadyCounted) {
+          sendEvent('visit');
+          try { sessionStorage.setItem('rm_visited', '1'); } catch (e) {}
+        }
+
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a') : null;
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('RecuperaMidia-Windows-x64.zip') !== -1) sendEvent('download');
+          else if (href.indexOf('pay.kiwify.com.br') !== -1) sendEvent('buy_click');
+          else if (href.indexOf('wa.me') !== -1) sendEvent('whatsapp_click');
+        }, true);
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
